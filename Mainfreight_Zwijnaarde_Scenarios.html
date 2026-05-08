@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F1EA">
+<title>Mainfreight Zwijnaarde — 80 e-trucks scenario's</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #F4F1EA;
+    --bg-2: #FFFFFF;
+    --bg-3: #EDE9E0;
+    --line: #DDD6C8;
+    --line-2: #C5BCA8;
+    --text: #0F1F33;
+    --text-dim: #4A5765;
+    --text-muted: #8B95A0;
+    --accent: #1B4D7A;
+    --accent-soft: rgba(27, 77, 122, 0.08);
+    --accent-glow: rgba(27, 77, 122, 0.25);
+    --warm: #A8542E;
+    --warm-soft: rgba(168, 84, 46, 0.08);
+    --red: #A8542E;
+    --green: #2F6B47;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', 'SF Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(27, 77, 122, 0.04), transparent 50%),
+      radial-gradient(ellipse 60% 40% at 100% 30%, rgba(168, 84, 46, 0.025), transparent 50%);
+    background-attachment: fixed;
+  }
+
+  /* HEADER */
+  header {
+    padding: 28px 20px 18px;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: rgba(244, 241, 234, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    z-index: 100;
+  }
+  .meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .meta span:first-child::before {
+    content: "●";
+    color: var(--accent);
+    margin-right: 6px;
+    font-size: 10px;
+    text-shadow: 0 0 8px var(--accent-glow);
+  }
+
+  /* HERO */
+  .hero {
+    padding: 48px 20px 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(36px, 9vw, 64px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    margin-bottom: 24px;
+    font-variation-settings: "opsz" 144;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 540px;
+    margin-bottom: 32px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .stat {
+    background: var(--bg);
+    padding: 20px 16px;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .stat-value {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat-value.accent { color: var(--accent); }
+  .stat-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 48px 20px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(28px, 6.5vw, 42px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+    font-variation-settings: "opsz" 100;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--text-dim);
+    font-weight: 300;
+  }
+  .section-lead {
+    font-size: 15px;
+    color: var(--text-dim);
+    margin-bottom: 28px;
+    max-width: 600px;
+  }
+
+  /* SCENARIO CARDS */
+  .cards {
+    display: grid;
+    gap: 12px;
+  }
+  .card {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 22px 20px;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: var(--line-2); }
+  .card.highlight {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, var(--accent-soft), transparent 60%), var(--bg-2);
+  }
+  .card.warm { border-color: rgba(168, 84, 46, 0.3); }
+
+  .card-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--bg-3);
+    padding: 4px 8px;
+    border-radius: 3px;
+    margin-bottom: 14px;
+  }
+  .card.highlight .card-tag {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  .card-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .card-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+  }
+  .card-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .card-row span:first-child { color: var(--text-dim); }
+  .card-row span:last-child {
+    font-family: var(--mono);
+    font-weight: 500;
+    color: var(--text);
+    font-size: 13px;
+  }
+  .card-row.big span:last-child {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .card.warm .card-row.big span:last-child { color: var(--warm); }
+
+  /* INFRA TABLE */
+  .infra-table {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .infra-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .infra-row:last-child { border-bottom: none; }
+  .infra-row.header {
+    background: var(--bg-3);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .infra-row.total {
+    background: var(--accent-soft);
+    font-weight: 700;
+  }
+  .infra-row.total span:last-child { color: var(--accent); font-family: var(--serif); font-size: 18px; }
+  .infra-row span:last-child {
+    font-family: var(--mono);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .infra-row .label { color: var(--text-dim); }
+  .infra-row.total .label { color: var(--text); }
+
+  /* CALLOUT */
+  .callout {
+    margin: 24px 0 0;
+    padding: 18px 20px;
+    border-left: 2px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+  }
+  .callout strong { color: var(--accent); font-weight: 600; }
+  .callout em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--text);
+  }
+
+  /* CALCULATOR */
+  .calc-section {
+    padding: 56px 20px 80px;
+    background: linear-gradient(180deg, var(--bg) 0%, #EAE5DA 100%);
+    border-bottom: none;
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .calc-field {
+    display: flex;
+    flex-direction: column;
+  }
+  .calc-field label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .calc-field select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 14px 36px 14px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1L6 6L11 1' stroke='%231B4D7A' stroke-width='1.5' fill='none'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    transition: border-color 0.15s;
+    min-height: 48px;
+  }
+  .calc-field select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .calc-field select:hover { border-color: var(--line-2); }
+
+  .calc-results {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .result-header {
+    padding: 16px 20px;
+    background: var(--bg-3);
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line);
+    gap: 16px;
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-label {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .result-value {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .result-row.hero {
+    background: linear-gradient(180deg, var(--accent-soft), transparent);
+    padding: 22px 20px;
+  }
+  .result-row.hero .result-label {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text);
+  }
+  .result-row.hero .result-value {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .result-row.hero .result-value.negative { color: var(--red); }
+
+  .reset-btn {
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    min-height: 48px;
+  }
+  .reset-btn:hover, .reset-btn:active {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 20px 48px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+  footer p { margin-bottom: 8px; }
+  footer em { color: var(--text-dim); font-family: var(--serif); font-style: italic; }
+
+  /* TABLET / DESKTOP */
+  @media (min-width: 720px) {
+    header { padding: 32px 48px 22px; }
+    .hero { padding: 80px 48px 60px; }
+    section { padding: 72px 48px 32px; }
+    .calc-section { padding: 80px 48px 100px; }
+
+    .stats { grid-template-columns: repeat(3, 1fr); }
+
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .cards.three-up { grid-template-columns: repeat(3, 1fr); }
+    .cards.five-up { grid-template-columns: repeat(2, 1fr); }
+
+    .calc-grid {
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 1100px;
+      gap: 18px;
+    }
+
+    .infra-row { padding: 16px 24px; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero h1 { max-width: 900px; }
+    .cards.five-up { grid-template-columns: repeat(5, 1fr); }
+    .cards.three-up { grid-template-columns: repeat(3, 1fr); }
+    .calc-grid { grid-template-columns: repeat(4, 1fr); }
+
+    .calc-results-wrap {
+      max-width: 1100px;
+    }
+  }
+
+  /* ENTRANCE ANIM */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero, section, .calc-section { animation: fadeUp 0.6s ease-out backwards; }
+  section:nth-of-type(1) { animation-delay: 0.05s; }
+  section:nth-of-type(2) { animation-delay: 0.1s; }
+  section:nth-of-type(3) { animation-delay: 0.15s; }
+
+  /* ACCESSIBILITY */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="meta">
+    <span>BUSINESS CASE — MEI 2026</span>
+    <span>v1.0</span>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>80 e-trucks <em>laden 's nachts</em> in Zwijnaarde — wat kost het echt?</h1>
+  <p>Volledige analyse van alle scenario's: van energieprijzen en infrastructuurkosten tot dieselsensitiviteit. Onderaan kan je elke variabele zelf instellen.</p>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">Trucks</div>
+      <div class="stat-value">80</div>
+      <div class="stat-sub">Windrose R700</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Verbruik / nacht</div>
+      <div class="stat-value">40<span style="font-size:0.55em;color:var(--text-muted)"> MWh</span></div>
+      <div class="stat-sub">≈ 5 MW continu</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Investering</div>
+      <div class="stat-value accent">€20<span style="font-size:0.55em;color:var(--text-dim)">M</span></div>
+      <div class="stat-sub">trucks + infra</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Voordeel 7j</div>
+      <div class="stat-value accent">€7<span style="font-size:0.55em;color:var(--text-dim)">M</span></div>
+      <div class="stat-sub">vs diesel</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Payback</div>
+      <div class="stat-value accent">3,7<span style="font-size:0.55em;color:var(--text-dim)"> jaar</span></div>
+      <div class="stat-sub">op operationele winst</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">ROI 7j</div>
+      <div class="stat-value accent">+99<span style="font-size:0.55em;color:var(--text-dim)">%</span></div>
+      <div class="stat-sub">op €9M extra investering</div>
+    </div>
+  </div>
+</div>
+
+<!-- ENERGY SCENARIOS -->
+<section>
+  <div class="section-num">01 — Energieprijs</div>
+  <h2 class="section-title">Drie scenario's voor <em>nachtladen op MS/HS</em></h2>
+  <p class="section-lead">All-in factuurprijs voor industrieel nachtladen, inclusief netkosten, heffingen en taksen. Volume 10 GWh/jaar.</p>
+
+  <div class="cards three-up">
+    <div class="card">
+      <span class="card-tag">Gunstig</span>
+      <div class="card-title">€0,13 /kWh</div>
+      <div class="card-sub">HS-aansluiting + agressief 7j contract</div>
+      <div class="card-rows">
+        <div class="card-row"><span>Per nacht</span><span>€5.200</span></div>
+        <div class="card-row"><span>Per jaar</span><span>€1,3 mln</span></div>
+        <div class="card-row big"><span>Per truck/jaar</span><span>€16.250</span></div>
+      </div>
+    </div>
+    <div class="card highlight">
+      <span class="card-tag">Realistisch</span>
+      <div class="card-title">€0,18 /kWh</div>
+      <div class="card-sub">7 jaar 100% vast — basisscenario</div>
+      <div class="card-rows">
+        <div class="card-row"><span>Per nacht</span><span>€7.200</span></div>
+        <div class="card-row"><span>Per jaar</span><span>€1,8 mln</span></div>
+        <div class="card-row big"><span>Per truck/jaar</span><span>€22.500</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-tag">Pessimistisch</span>
+      <div class="card-title">€0,22 /kWh</div>
+      <div class="card-sub">Hoge risicopremie / volatiele markt</div>
+      <div class="card-rows">
+        <div class="card-row"><span>Per nacht</span><span>€8.800</span></div>
+        <div class="card-row"><span>Per jaar</span><span>€2,2 mln</span></div>
+        <div class="card-row big"><span>Per truck/jaar</span><span>€27.500</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Ter referentie</strong> — Milence rekent vandaag <em>€0,379/kWh</em> aan publieke laadhubs. Depot nachtladen is <em>2 tot 3× goedkoper</em>.
+  </div>
+</section>
+
+<!-- DIESEL SCENARIOS -->
+<section>
+  <div class="section-num">02 — Dieselsensitiviteit</div>
+  <h2 class="section-title">Wat als <em>diesel daalt</em> — of stijgt?</h2>
+  <p class="section-lead">Voordeel elektrisch vs diesel per truck over 7 jaar (700.000 km). Elektrisch vast op €0,18/kWh. Dieselverbruik 30 L/100 km.</p>
+
+  <div class="cards five-up">
+    <div class="card warm">
+      <span class="card-tag">−30%</span>
+      <div class="card-title">€1,15 /L</div>
+      <div class="card-sub">Sterke daling — sinds 2009 niet meer gezien</div>
+      <div class="card-rows">
+        <div class="card-row"><span>Brandstof 7j</span><span>€241.500</span></div>
+        <div class="card-row"><span>TCO diesel</span><span>€411.500</span></div>
+        <div class="card-row big"><span>Voordeel 80×</span><span>€4,3 mln</span></div>
+      </div>
+    </div>
+    <div class="card warm">
+      <span class="card-tag">−15%</span>
+      <div class="card-title">€1,40 /L</div>
+      <div class="card-sub">Lichte daling — eind 2024 niveau</div>
+      <div class="card-rows">
+        <div class="card-row"><span>Brandstof 7j</span><span>€294.000</span></div>
+        <div class="card-row"><span>TCO diesel</span><span>€464.000</span></div>
+        <div class="card-row big"><span>Voordeel 80×</span><span>€8,5 mln</span></div>
+      </div>
+    </div>
+    <div class="card highlight">
+      <span class="card-tag">Vandaag</span>
+      <div class="card-title">€1,60 /L</div>
+      <div class="card-sub">Mei 2026 — professioneel tarief</div>
+      <div class="card-rows">
+        <div class="card-row"><span>Brandstof 7j</span><span>€336.000</span></div>
+        <div class="card-row"><span>TCO diesel</span><span>€506.000</span></div>
+        <div class="card-row big"><span>Voordeel 80×</span><span>€11,9 mln</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-tag">+16%</span>
+      <div class="card-title">€1,85 /L</div>
+      <div class="card-sub">2028 — ETS2 actief</div>
+      <div class="card-rows">
+        <div class="card-row"><span>Brandstof 7j</span><span>€388.500</span></div>
+        <div class="card-row"><span>TCO diesel</span><span>€558.500</span></div>
+        <div class="card-row big"><span>Voordeel 80×</span><span>€16,1 mln</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-tag">+34%</span>
+      <div class="card-title">€2,15 /L</div>
+      <div class="card-sub">2030 — volle CO2-prijs</div>
+      <div class="card-rows">
+        <div class="card-row"><span>Brandstof 7j</span><span>€451.500</span></div>
+        <div class="card-row"><span>TCO diesel</span><span>€621.500</span></div>
+        <div class="card-row big"><span>Voordeel 80×</span><span>€21,1 mln</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Het kantelpunt</strong> waarop diesel evenwaardig wordt aan elektrisch ligt op <em>€0,90/L</em> — een daling van 44%. Sinds 2009 niet meer gezien in België.
+  </div>
+</section>
+
+<!-- INFRA SCENARIOS -->
+<section>
+  <div class="section-num">03 — Infrastructuur</div>
+  <h2 class="section-title">Goedkoopste infra-opzet: <em>€4,5 mln</em></h2>
+  <p class="section-lead">Drie keuzes drukken de kost van €6,0 mln naar €4,5 mln: dual-output 350 kW chargers, directe HS-aansluiting, en smart charging om netpiek te beperken.</p>
+
+  <div class="infra-table">
+    <div class="infra-row header">
+      <span>Component</span>
+      <span>Bedrag</span>
+    </div>
+    <div class="infra-row">
+      <span class="label">HS-aansluiting Fluvius (36 kV)</span>
+      <span>€800.000</span>
+    </div>
+    <div class="infra-row">
+      <span class="label">Transfocabine + schakelaars</span>
+      <span>€700.000</span>
+    </div>
+    <div class="infra-row">
+      <span class="label">40× dual 350 kW chargers</span>
+      <span>€1.800.000</span>
+    </div>
+    <div class="infra-row">
+      <span class="label">Civiele werken</span>
+      <span>€350.000</span>
+    </div>
+    <div class="infra-row">
+      <span class="label">Smart charging + EMS</span>
+      <span>€250.000</span>
+    </div>
+    <div class="infra-row">
+      <span class="label">Engineering, vergunningen</span>
+      <span>€250.000</span>
+    </div>
+    <div class="infra-row">
+      <span class="label">Reserve (10%)</span>
+      <span>€350.000</span>
+    </div>
+    <div class="infra-row total">
+      <span class="label">TOTAAL</span>
+      <span>€4.500.000</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Subsidies</strong> kunnen tot <em>€1,5 mln</em> aftrekken (Vlaamse Ecologiepremie+, federale investeringsaftrek, EU AFIF). Netto infra: €3,0 mln.
+  </div>
+</section>
+
+<!-- INTERACTIVE CALCULATOR -->
+<section class="calc-section">
+  <div class="section-num">04 — Interactief overzicht</div>
+  <h2 class="section-title">Stel <em>elke variabele</em> zelf in</h2>
+  <p class="section-lead">Alle besproken waarden zijn beschikbaar als opties. De berekening hieronder past zich live aan.</p>
+
+  <div class="calc-grid">
+
+    <div class="calc-field">
+      <label>Aantal trucks</label>
+      <select id="v_trucks">
+        <option value="20">20</option>
+        <option value="40">40</option>
+        <option value="60">60</option>
+        <option value="80" selected>80</option>
+        <option value="100">100</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>Km per truck per jaar</label>
+      <select id="v_km">
+        <option value="50000">50.000 km</option>
+        <option value="75000">75.000 km</option>
+        <option value="100000" selected>100.000 km</option>
+        <option value="125000">125.000 km</option>
+        <option value="150000">150.000 km</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>Looptijd (jaar)</label>
+      <select id="v_years">
+        <option value="5">5 jaar</option>
+        <option value="7" selected>7 jaar</option>
+        <option value="10">10 jaar</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>E-verbruik kWh/km</label>
+      <select id="v_kwh_km">
+        <option value="1.00">1,00 (zomer)</option>
+        <option value="1.15">1,15</option>
+        <option value="1.25" selected>1,25 (gem.)</option>
+        <option value="1.40">1,40</option>
+        <option value="1.50">1,50 (winter)</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>Diesel L/100 km</label>
+      <select id="v_l_km">
+        <option value="25">25 L</option>
+        <option value="28">28 L</option>
+        <option value="30" selected>30 L</option>
+        <option value="32">32 L</option>
+        <option value="35">35 L</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>Energieprijs €/kWh</label>
+      <select id="v_e_price">
+        <option value="0.13">€0,13 (gunstig HS)</option>
+        <option value="0.15">€0,15 (midden)</option>
+        <option value="0.17">€0,17</option>
+        <option value="0.18" selected>€0,18 (7j vast)</option>
+        <option value="0.20">€0,20</option>
+        <option value="0.22">€0,22 (pessimistisch)</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>Dieselprijs €/L</label>
+      <select id="v_d_price">
+        <option value="1.15">€1,15 (−30%)</option>
+        <option value="1.40">€1,40 (−15%)</option>
+        <option value="1.60" selected>€1,60 (vandaag)</option>
+        <option value="1.85">€1,85 (ETS2 2028)</option>
+        <option value="2.15">€2,15 (2030)</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>Aankoop e-truck</label>
+      <select id="v_e_buy">
+        <option value="195000" selected>€195.000 (Windrose)</option>
+        <option value="230000">€230.000</option>
+        <option value="270000">€270.000</option>
+        <option value="300000">€300.000</option>
+        <option value="330000">€330.000</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>Aankoop diesel-truck</label>
+      <select id="v_d_buy">
+        <option value="100000">€100.000</option>
+        <option value="110000">€110.000</option>
+        <option value="120000" selected>€120.000</option>
+        <option value="130000">€130.000</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>Onderhoud e-truck (totaal)</label>
+      <select id="v_e_maint">
+        <option value="25000">€25.000</option>
+        <option value="35000" selected>€35.000</option>
+        <option value="50000">€50.000</option>
+        <option value="70000">€70.000</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>Onderhoud diesel (totaal)</label>
+      <select id="v_d_maint">
+        <option value="50000">€50.000</option>
+        <option value="70000" selected>€70.000</option>
+        <option value="90000">€90.000</option>
+        <option value="110000">€110.000</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>Restwaarde e-truck</label>
+      <select id="v_e_resid">
+        <option value="20000">€20.000</option>
+        <option value="30000" selected>€30.000</option>
+        <option value="40000">€40.000</option>
+        <option value="50000">€50.000</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>Restwaarde diesel</label>
+      <select id="v_d_resid">
+        <option value="15000">€15.000</option>
+        <option value="20000" selected>€20.000</option>
+        <option value="25000">€25.000</option>
+        <option value="30000">€30.000</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>Infrastructuur totaal</label>
+      <select id="v_infra">
+        <option value="3500000">€3,5 mln (laag)</option>
+        <option value="4500000" selected>€4,5 mln (optimaal)</option>
+        <option value="5500000">€5,5 mln</option>
+        <option value="6500000">€6,5 mln</option>
+        <option value="7900000">€7,9 mln (hoog)</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>Subsidies</label>
+      <select id="v_sub">
+        <option value="0">€0 (geen)</option>
+        <option value="500000">€500.000</option>
+        <option value="1000000">€1,0 mln</option>
+        <option value="1500000" selected>€1,5 mln</option>
+        <option value="2000000">€2,0 mln</option>
+        <option value="2500000">€2,5 mln</option>
+      </select>
+    </div>
+
+    <div class="calc-field">
+      <label>Werkdagen per jaar</label>
+      <select id="v_days">
+        <option value="220">220 (5d×44w)</option>
+        <option value="250" selected>250 (gem.)</option>
+        <option value="260">260</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="calc-results-wrap">
+    <div class="calc-results">
+      <div class="result-header">Resultaat</div>
+
+      <div class="result-row">
+        <span class="result-label">Energie per nacht (totaal vloot)</span>
+        <span class="result-value" id="r_kwh_night">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Gemiddeld vermogen 22u–06u</span>
+        <span class="result-value" id="r_mw">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Energieverbruik per jaar</span>
+        <span class="result-value" id="r_gwh">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Energiekost per jaar</span>
+        <span class="result-value" id="r_e_year">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Brandstofkost diesel per jaar</span>
+        <span class="result-value" id="r_d_year">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Besparing per jaar (energie vs diesel)</span>
+        <span class="result-value" id="r_save_year">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">TCO elektrisch — per truck</span>
+        <span class="result-value" id="r_tco_e">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">TCO diesel — per truck</span>
+        <span class="result-value" id="r_tco_d">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Voordeel per truck</span>
+        <span class="result-value" id="r_diff_truck">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Netto investering infra</span>
+        <span class="result-value" id="r_net_infra">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Extra investering trucks (vs diesel)</span>
+        <span class="result-value" id="r_truck_premium">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Totale extra investering</span>
+        <span class="result-value" id="r_total_invest">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">Payback (operationele winst)</span>
+        <span class="result-value" id="r_payback">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">ROI over looptijd</span>
+        <span class="result-value" id="r_roi">—</span>
+      </div>
+      <div class="result-row hero">
+        <span class="result-label">Netto resultaat over looptijd</span>
+        <span class="result-value" id="r_total">—</span>
+      </div>
+    </div>
+
+    <button class="reset-btn" id="reset">↺ Reset alle waarden</button>
+  </div>
+</section>
+
+<footer>
+  <p><em>Bronnen</em> — Elia Hosting Capacity Map · Fluvius capaciteitswijzer · CREG · LevelTen Energy Q1 2026 PPA Index · Milence · ITLB · Hoogspanningsnet.com</p>
+  <p style="margin-top:14px;">Beslissingsnota Mainfreight Zwijnaarde — 80 e-trucks elektrificatie</p>
+</footer>
+
+<script>
+  const fmt = (n, opts = {}) => {
+    if (!isFinite(n)) return '—';
+    const abs = Math.abs(n);
+    if (opts.million && abs >= 1000000) {
+      return (n / 1000000).toLocaleString('nl-BE', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + ' mln';
+    }
+    if (opts.thousand && abs >= 1000) {
+      return Math.round(n / 1000).toLocaleString('nl-BE') + 'k';
+    }
+    return Math.round(n).toLocaleString('nl-BE');
+  };
+  const eur = (n, opts) => '€' + fmt(n, opts);
+
+  const inputs = [
+    'v_trucks','v_km','v_years','v_kwh_km','v_l_km','v_e_price','v_d_price',
+    'v_e_buy','v_d_buy','v_e_maint','v_d_maint','v_e_resid','v_d_resid',
+    'v_infra','v_sub','v_days'
+  ];
+
+  // Save defaults for reset
+  const defaults = {};
+  inputs.forEach(id => { defaults[id] = document.getElementById(id).value; });
+
+  function calc() {
+    const v = {};
+    inputs.forEach(id => { v[id] = parseFloat(document.getElementById(id).value); });
+
+    const trucks = v.v_trucks;
+    const kmYear = v.v_km;
+    const years = v.v_years;
+    const days = v.v_days;
+
+    // Energy
+    const kwhPerTruckYear = kmYear * v.v_kwh_km;
+    const kwhPerTruckNight = kwhPerTruckYear / days;
+    const kwhFleetNight = kwhPerTruckNight * trucks;
+    const mwAvg = kwhFleetNight / 8 / 1000; // 8h window, MW
+    const gwhYear = (kwhPerTruckYear * trucks) / 1000000;
+
+    // Costs per year - energy
+    const eCostYear = kwhPerTruckYear * v.v_e_price * trucks;
+
+    // Costs per year - diesel
+    const lPerTruckYear = (kmYear / 100) * v.v_l_km;
+    const dCostYear = lPerTruckYear * v.v_d_price * trucks;
+
+    const saveYear = dCostYear - eCostYear;
+
+    // TCO per truck (over 'years')
+    const tcoE = v.v_e_buy + (kwhPerTruckYear * v.v_e_price * years) + v.v_e_maint - v.v_e_resid;
+    const tcoD = v.v_d_buy + (lPerTruckYear * v.v_d_price * years) + v.v_d_maint - v.v_d_resid;
+    const diffTruck = tcoD - tcoE;
+
+    // Infra
+    const netInfra = v.v_infra - v.v_sub;
+
+    // Extra investment trucks vs diesel
+    const truckPremium = (v.v_e_buy - v.v_d_buy) * trucks;
+    const totalInvest = truckPremium + netInfra;
+
+    // Pure operational savings per year (fuel + maintenance only, no CAPEX)
+    const dFuelPerTruck = lPerTruckYear * v.v_d_price;
+    const dMaintPerYear = v.v_d_maint / years;
+    const eFuelPerTruck = kwhPerTruckYear * v.v_e_price;
+    const eMaintPerYear = v.v_e_maint / years;
+    const opSavingsPerTruckYear = (dFuelPerTruck + dMaintPerYear) - (eFuelPerTruck + eMaintPerYear);
+    const opSavingsYear = opSavingsPerTruckYear * trucks;
+
+    const paybackYears = opSavingsYear > 0 ? totalInvest / opSavingsYear : Infinity;
+
+    // Net result over period
+    const totalSavingsTrucks = diffTruck * trucks;
+    const totalNet = totalSavingsTrucks - netInfra;
+
+    // ROI over period
+    const roi = totalInvest > 0 ? (totalNet / totalInvest) * 100 : 0;
+
+    // Render
+    document.getElementById('r_kwh_night').textContent = fmt(kwhFleetNight) + ' kWh';
+    document.getElementById('r_mw').textContent = mwAvg.toLocaleString('nl-BE', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + ' MW';
+    document.getElementById('r_gwh').textContent = gwhYear.toLocaleString('nl-BE', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + ' GWh';
+    document.getElementById('r_e_year').textContent = eur(eCostYear, { million: true });
+    document.getElementById('r_d_year').textContent = eur(dCostYear, { million: true });
+    document.getElementById('r_save_year').textContent = eur(saveYear, { million: true });
+    document.getElementById('r_tco_e').textContent = eur(tcoE);
+    document.getElementById('r_tco_d').textContent = eur(tcoD);
+    document.getElementById('r_diff_truck').textContent = eur(diffTruck);
+    document.getElementById('r_net_infra').textContent = eur(netInfra, { million: true });
+    document.getElementById('r_truck_premium').textContent = eur(truckPremium, { million: true });
+    document.getElementById('r_total_invest').textContent = eur(totalInvest, { million: true });
+    document.getElementById('r_payback').textContent = isFinite(paybackYears)
+      ? paybackYears.toLocaleString('nl-BE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' jaar'
+      : 'n.v.t.';
+
+    const roiEl = document.getElementById('r_roi');
+    roiEl.textContent = (roi >= 0 ? '+' : '') + roi.toLocaleString('nl-BE', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + '%';
+
+    const totalEl = document.getElementById('r_total');
+    totalEl.textContent = (totalNet >= 0 ? '+' : '−') + '€' + fmt(Math.abs(totalNet), { million: true });
+    totalEl.classList.toggle('negative', totalNet < 0);
+  }
+
+  inputs.forEach(id => {
+    document.getElementById(id).addEventListener('change', calc);
+  });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    inputs.forEach(id => { document.getElementById(id).value = defaults[id]; });
+    calc();
+  });
+
+  calc();
+</script>
+
+</body>
+</html>
